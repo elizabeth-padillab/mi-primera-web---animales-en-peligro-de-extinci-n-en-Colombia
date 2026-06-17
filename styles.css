@@ -1,0 +1,325 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Trebuchet MS, Arial, sans-serif;
+    background:#f8f8f3;
+    color:#2d2d2d;
+}
+
+header{
+    text-align:center;
+    padding:60px 20px;
+    background:white;
+}
+
+header h1{
+    color:#2E7D32;
+    margin-bottom:15px;
+    font-size:3rem;
+}
+
+header p{
+    max-width:800px;
+    margin:auto;
+    font-size:1.1rem;
+}
+
+nav{
+    background:#5D4037;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:15px;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#C8E6C9;
+}
+
+section{
+    padding:60px 10%;
+}
+
+h2{
+    color:#2E7D32;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card h3{
+    color:#5D4037;
+    padding:15px;
+}
+
+.card p{
+    padding:0 15px 15px;
+}
+
+.timeline{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    width:6px;
+    height:100%;
+    background:#2E7D32;
+}
+
+.evento{
+    background:white;
+    padding:20px;
+    margin:30px 0;
+    width:45%;
+    border-radius:15px;
+    box-shadow:0 5px 10px rgba(0,0,0,.1);
+}
+
+.evento:nth-child(odd){
+    margin-left:0;
+}
+
+.evento:nth-child(even){
+    margin-left:55%;
+}
+
+.causas{
+    background:#E8F5E9;
+}
+
+.causas ul{
+    max-width:600px;
+    margin:auto;
+    font-size:1.2rem;
+}
+
+.causas li{
+    margin:15px 0;
+}
+
+footer{
+    background:#5D4037;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* SVG superior */
+
+.hojas-superiores svg{
+    display:block;
+    width:100%;
+}
+
+/* Decoración tipo río */
+
+body::after{
+    content:"";
+    display:block;
+    height:120px;
+
+    background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='120'%3E%3Cpath d='M0 60 Q100 10 200 60 T400 60 T600 60 T800 60 T1000 60 T1200 60' stroke='%234FC3F7' stroke-width='15' fill='none'/%3E%3C/svg%3E");
+
+    background-repeat:no-repeat;
+    background-size:cover;
+}
+
+/* ========================= */
+/* ANIMACIÓN GENERAL */
+/* ========================= */
+
+section,
+header{
+    animation: aparecer 1.2s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* ========================= */
+/* ESTADÍSTICAS */
+/* ========================= */
+
+.estadisticas{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    background:#E8F5E9;
+}
+
+.estadistica{
+    background:white;
+    width:250px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+    transition:.4s;
+}
+
+.estadistica:hover{
+    transform:translateY(-10px);
+}
+
+.estadistica h3{
+    font-size:2.5rem;
+    color:#2E7D32;
+}
+
+.estadistica p{
+    color:#5D4037;
+    margin-top:10px;
+}
+
+
+/* ========================= */
+/* GRÁFICA */
+/* ========================= */
+
+.grafica{
+    background:white;
+}
+
+.contenedor-grafica{
+    max-width:900px;
+    margin:auto;
+}
+
+.contenedor-grafica svg{
+    width:100%;
+}
+
+.linea-grafica{
+
+    stroke-dasharray:1200;
+    stroke-dashoffset:1200;
+
+    animation: dibujar 4s ease forwards;
+}
+
+@keyframes dibujar{
+
+    to{
+        stroke-dashoffset:0;
+    }
+
+}
+
+
+/* ========================= */
+/* FONDO DE HOJAS */
+/* ========================= */
+
+body{
+
+    background-color:#f8f8f3;
+
+    background-image:
+
+    radial-gradient(
+        circle at 20% 20%,
+        rgba(46,125,50,.06),
+        transparent 120px
+    ),
+
+    radial-gradient(
+        circle at 80% 70%,
+        rgba(93,64,55,.06),
+        transparent 120px
+    );
+
+}
+
+
+/* ========================= */
+/* TARJETAS MÁS BONITAS */
+/* ========================= */
+
+.card{
+
+    border:2px solid transparent;
+
+    transition:
+    transform .4s,
+    box-shadow .4s,
+    border .4s;
+}
+
+.card:hover{
+
+    transform:translateY(-12px);
+
+    border:2px solid #A5D6A7;
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.15);
+}
+
+
+/* ========================= */
+/* TIMELINE MEJORADA */
+/* ========================= */
+
+.evento{
+
+    transition:.4s;
+}
+
+.evento:hover{
+
+    transform:scale(1.03);
+}

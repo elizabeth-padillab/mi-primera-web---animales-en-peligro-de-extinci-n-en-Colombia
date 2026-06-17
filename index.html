@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especies en Peligro de Extinción en Colombia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Decoración superior -->
+    <div class="hojas-superiores">
+        <svg viewBox="0 0 1440 200">
+            <path fill="#2E7D32"
+                d="M0,100 C200,0 400,200 700,100 C1000,0 1200,150 1440,50 L1440,0 L0,0 Z">
+            </path>
+        </svg>
+    </div>
+
+    <header>
+        <h1>🌿 Especies en Peligro de Extinción en Colombia</h1>
+        <p>
+            Conoce algunas de las especies más amenazadas del país,
+            las causas de su disminución y cómo protegerlas.
+        </p>
+    </header>
+
+    <nav>
+        <a href="#mamiferos">Mamíferos</a>
+        <a href="#aves">Aves</a>
+        <a href="#peces">Peces</a>
+        <a href="#timeline">Línea de Tiempo</a>
+    </nav>
+
+<!-- ESTADÍSTICAS -->
+
+<section class="estadisticas">
+
+    <div class="estadistica">
+        <h3>+1.200</h3>
+        <p>Especies amenazadas</p>
+    </div>
+
+    <div class="estadistica">
+        <h3>314</h3>
+        <p>Especies animales en riesgo</p>
+    </div>
+
+    <div class="estadistica">
+        <h3>50%</h3>
+        <p>Hábitats afectados</p>
+    </div>
+
+</section>
+
+
+<!-- GRÁFICA -->
+
+<section class="grafica">
+
+    <h2>📊 Decrecimiento de las poblaciones</h2>
+
+    <div class="contenedor-grafica">
+
+        <svg viewBox="0 0 800 400">
+
+            <!-- Ejes -->
+
+            <line x1="50" y1="350" x2="750" y2="350"
+                stroke="#5D4037" stroke-width="3"/>
+
+            <line x1="50" y1="50" x2="50" y2="350"
+                stroke="#5D4037" stroke-width="3"/>
+
+            <!-- Línea -->
+
+            <polyline
+                points="50,90 200,120 350,180 500,250 650,310 750,330"
+                fill="none"
+                stroke="#2E7D32"
+                stroke-width="6"
+                class="linea-grafica"
+            />
+
+            <!-- Puntos -->
+
+            <circle cx="50" cy="90" r="8" fill="#5D4037"/>
+            <circle cx="200" cy="120" r="8" fill="#5D4037"/>
+            <circle cx="350" cy="180" r="8" fill="#5D4037"/>
+            <circle cx="500" cy="250" r="8" fill="#5D4037"/>
+            <circle cx="650" cy="310" r="8" fill="#5D4037"/>
+            <circle cx="750" cy="330" r="8" fill="#5D4037"/>
+
+            <!-- Fechas -->
+
+            <text x="40" y="380">1980</text>
+            <text x="190" y="380">1990</text>
+            <text x="340" y="380">2000</text>
+            <text x="490" y="380">2010</text>
+            <text x="640" y="380">2020</text>
+            <text x="720" y="380">2025</text>
+
+        </svg>
+
+    </div>
+
+</section>
+    <!-- MAMIFEROS -->
+    <section id="mamiferos">
+        <h2>🐻 Mamíferos</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="img/mono-arana.jpg" alt="Mono Araña">
+                <h3>1. Mono Araña Café</h3>
+                <p><strong>Estado:</strong> En Peligro Crítico</p>
+                <p>Pérdida de hábitat y tráfico ilegal.</p>
+            </div>
+
+            <div class="card">
+                <img src="img/oso-andino.jpg" alt="Oso Andino">
+                <h3>2. Oso Andino</h3>
+                <p><strong>Estado:</strong> Vulnerable</p>
+                <p>Deforestación y conflictos con humanos.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AVES -->
+    <section id="aves">
+        <h2>🦅 Aves</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="img/condor.jpg" alt="Cóndor">
+                <h3>1. Cóndor de los Andes</h3>
+                <p><strong>Estado:</strong> En Peligro</p>
+                <p>Envenenamiento y pérdida de alimento.</p>
+            </div>
+
+            <div class="card">
+                <img src="img/loro-orejiamarillo.jpg" alt="Loro Orejiamarillo">
+                <h3>2. Loro Orejiamarillo</h3>
+                <p><strong>Estado:</strong> Vulnerable</p>
+                <p>Deforestación de palmas de cera.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PECES -->
+    <section id="peces">
+        <h2>🐟 Peces</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="img/pez-sierra.jpg" alt="Pez Sierra">
+                <h3>1. Pez Sierra</h3>
+                <p><strong>Estado:</strong> En Peligro Crítico</p>
+                <p>Pesca excesiva y destrucción de manglares.</p>
+            </div>
+
+            <div class="card">
+                <img src="img/bagre-rayado.jpg" alt="Bagre">
+                <h3>2. Bagre Rayado</h3>
+                <p><strong>Estado:</strong> Amenazado</p>
+                <p>Contaminación y represas.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LINEA DE TIEMPO -->
+    <section id="timeline">
+
+        <h2>📉 Línea de Tiempo del Decrecimiento</h2>
+
+        <div class="timeline">
+
+            <div class="evento">
+                <h3>1980</h3>
+                <p>Comienza una fuerte expansión agrícola y ganadera.</p>
+            </div>
+
+            <div class="evento">
+                <h3>1995</h3>
+                <p>Aumento de la deforestación en bosques tropicales.</p>
+            </div>
+
+            <div class="evento">
+                <h3>2005</h3>
+                <p>Crecen los reportes de tráfico ilegal de fauna.</p>
+            </div>
+
+            <div class="evento">
+                <h3>2015</h3>
+                <p>Varias especies ingresan a listas de amenaza.</p>
+            </div>
+
+            <div class="evento">
+                <h3>2025</h3>
+                <p>Persisten riesgos por cambio climático y pérdida de hábitat.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MOTIVOS -->
+    <section class="causas">
+
+        <h2>🌎 Principales Motivos de Extinción</h2>
+
+        <ul>
+            <li>🌳 Deforestación.</li>
+            <li>🔥 Incendios forestales.</li>
+            <li>🏭 Contaminación de ríos y bosques.</li>
+            <li>🎯 Caza ilegal.</li>
+            <li>💰 Tráfico de especies.</li>
+            <li>🌡 Cambio climático.</li>
+        </ul>
+
+    </section>
+
+    <footer>
+        <p>
+            Proyecto educativo sobre biodiversidad colombiana.
+        </p>
+    </footer>
+
+</body>
+</html>
