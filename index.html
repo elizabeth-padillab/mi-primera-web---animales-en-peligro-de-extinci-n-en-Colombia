@@ -1,236 +1,449 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Especies en Peligro de Extinción en Colombia</title>
+
+    <meta name="description" content="Descubre las especies amenazadas de Colombia, sus hábitats y cómo proteger nuestra biodiversidad.">
+
+    <title>Fauna Colombia | Biodiversidad en peligro</title>
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-    <!-- Decoración superior -->
-    <div class="hojas-superiores">
-        <svg viewBox="0 0 1440 200">
-            <path fill="#2E7D32"
-                d="M0,100 C200,0 400,200 700,100 C1000,0 1200,150 1440,50 L1440,0 L0,0 Z">
-            </path>
-        </svg>
-    </div>
+    <!-- NAVEGACIÓN -->
+    <header class="encabezado" id="inicio">
 
-    <header>
-        <h1>🌿 Especies en Peligro de Extinción en Colombia</h1>
-        <p>
-            Conoce algunas de las especies más amenazadas del país,
-            las causas de su disminución y cómo protegerlas.
-        </p>
+        <a href="#inicio" class="logo">
+            FAUNA <span>COLOMBIA</span>
+        </a>
+
+        <nav class="menu">
+            <a href="#mamiferos">Mamíferos</a>
+            <a href="#aves">Aves</a>
+            <a href="#peces">Peces</a>
+            <a href="#amenazas">Amenazas</a>
+            <a href="#conservacion">Conservación</a>
+        </nav>
+
     </header>
 
-    <nav>
-        <a href="#mamiferos">Mamíferos</a>
-        <a href="#aves">Aves</a>
-        <a href="#peces">Peces</a>
-        <a href="#timeline">Línea de Tiempo</a>
-    </nav>
 
-<!-- ESTADÍSTICAS -->
+    <!-- PORTADA PRINCIPAL -->
+    <main>
 
-<section class="estadisticas">
+        <section class="portada">
 
-    <div class="estadistica">
-        <h3>+1.200</h3>
-        <p>Especies amenazadas</p>
-    </div>
+            <div class="portada-contenido">
 
-    <div class="estadistica">
-        <h3>314</h3>
-        <p>Especies animales en riesgo</p>
-    </div>
+                <span class="etiqueta">
+                    DOCUMENTAL • BIODIVERSIDAD COLOMBIANA
+                </span>
 
-    <div class="estadistica">
-        <h3>50%</h3>
-        <p>Hábitats afectados</p>
-    </div>
+                <h1>
+                    Una riqueza natural
+                    <span>que debemos proteger.</span>
+                </h1>
 
-</section>
+                <p>
+                    Colombia alberga una extraordinaria diversidad
+                    de vida. Sin embargo, muchas especies enfrentan
+                    amenazas que ponen en riesgo su supervivencia.
+                </p>
 
+                <a href="#especies" class="boton-principal">
+                    EXPLORAR ESPECIES ↓
+                </a>
 
-<!-- GRÁFICA -->
-
-<section class="grafica">
-
-    <h2>📊 Decrecimiento de las poblaciones</h2>
-
-    <div class="contenedor-grafica">
-
-        <svg viewBox="0 0 800 400">
-
-            <!-- Ejes -->
-
-            <line x1="50" y1="350" x2="750" y2="350"
-                stroke="#5D4037" stroke-width="3"/>
-
-            <line x1="50" y1="50" x2="50" y2="350"
-                stroke="#5D4037" stroke-width="3"/>
-
-            <!-- Línea -->
-
-            <polyline
-                points="50,90 200,120 350,180 500,250 650,310 750,330"
-                fill="none"
-                stroke="#2E7D32"
-                stroke-width="6"
-                class="linea-grafica"
-            />
-
-            <!-- Puntos -->
-
-            <circle cx="50" cy="90" r="8" fill="#5D4037"/>
-            <circle cx="200" cy="120" r="8" fill="#5D4037"/>
-            <circle cx="350" cy="180" r="8" fill="#5D4037"/>
-            <circle cx="500" cy="250" r="8" fill="#5D4037"/>
-            <circle cx="650" cy="310" r="8" fill="#5D4037"/>
-            <circle cx="750" cy="330" r="8" fill="#5D4037"/>
-
-            <!-- Fechas -->
-
-            <text x="40" y="380">1980</text>
-            <text x="190" y="380">1990</text>
-            <text x="340" y="380">2000</text>
-            <text x="490" y="380">2010</text>
-            <text x="640" y="380">2020</text>
-            <text x="720" y="380">2025</text>
-
-        </svg>
-
-    </div>
-
-</section>
-    <!-- MAMIFEROS -->
-    <section id="mamiferos">
-        <h2>🐻 Mamíferos</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <img src="img/mono-arana.jpg" alt="Mono Araña">
-                <h3>1. Mono Araña Café</h3>
-                <p><strong>Estado:</strong> En Peligro Crítico</p>
-                <p>Pérdida de hábitat y tráfico ilegal.</p>
             </div>
 
-            <div class="card">
-                <img src="img/oso-andino.jpg" alt="Oso Andino">
-                <h3>2. Oso Andino</h3>
-                <p><strong>Estado:</strong> Vulnerable</p>
-                <p>Deforestación y conflictos con humanos.</p>
+            <div class="portada-indicador">
+                COLOMBIA · NATURALEZA · CONSERVACIÓN
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCCIÓN -->
+        <section class="introduccion">
+
+            <span class="subtitulo">NUESTRO PATRIMONIO NATURAL</span>
+
+            <h2>Un país lleno de vida</h2>
+
+            <p>
+                Desde las montañas de los Andes hasta las selvas
+                amazónicas y los océanos, Colombia es hogar de
+                miles de especies. Conocerlas es el primer paso
+                para comprender por qué debemos protegerlas.
+            </p>
+
+        </section>
+
+
+        <!-- ESPECIES -->
+        <section class="seccion-especies" id="especies">
+
+            <div class="titulo-seccion">
+
+                <span class="subtitulo">DESCUBRE LA FAUNA</span>
+
+                <h2>Especies que necesitan nuestra atención</h2>
+
+                <p>
+                    Selecciona una fotografía para descubrir
+                    más información sobre cada animal.
+                </p>
+
+            </div>
+
+
+            <!-- MAMÍFEROS -->
+            <section class="grupo-especies" id="mamiferos">
+
+                <div class="titulo-grupo">
+                    <span>01 / MAMÍFEROS</span>
+                    <h2>Habitantes de nuestros bosques</h2>
+                </div>
+
+                <div class="cards">
+
+                    <button class="card" type="button"
+                        data-animal="mono-arana">
+
+                        <img src="img/mono-arana.jpg"
+                            alt="Mono araña café">
+
+                        <div class="card-contenido">
+                            <span class="numero">01 · MAMÍFERO</span>
+                            <h3>Mono Araña Café</h3>
+                            <p>Un primate de los bosques tropicales.</p>
+                            <span class="ver-mas">DESCUBRIR ESPECIE ↗</span>
+                        </div>
+
+                    </button>
+
+
+                    <button class="card" type="button"
+                        data-animal="oso-andino">
+
+                        <img src="img/oso-andino.jpg"
+                            alt="Oso andino">
+
+                        <div class="card-contenido">
+                            <span class="numero">02 · MAMÍFERO</span>
+                            <h3>Oso Andino</h3>
+                            <p>El único oso nativo de Sudamérica.</p>
+                            <span class="ver-mas">DESCUBRIR ESPECIE ↗</span>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- AVES -->
+            <section class="grupo-especies" id="aves">
+
+                <div class="titulo-grupo">
+                    <span>02 / AVES</span>
+                    <h2>Los guardianes del cielo</h2>
+                </div>
+
+                <div class="cards">
+
+                    <button class="card" type="button"
+                        data-animal="condor">
+
+                        <img src="img/condor.jpg"
+                            alt="Cóndor de los Andes">
+
+                        <div class="card-contenido">
+                            <span class="numero">03 · AVE</span>
+                            <h3>Cóndor de los Andes</h3>
+                            <p>Una de las aves voladoras más grandes del mundo.</p>
+                            <span class="ver-mas">DESCUBRIR ESPECIE ↗</span>
+                        </div>
+
+                    </button>
+
+
+                    <button class="card" type="button"
+                        data-animal="loro">
+
+                        <img src="img/loro-orejiamarillo.jpg"
+                            alt="Loro orejiamarillo">
+
+                        <div class="card-contenido">
+                            <span class="numero">04 · AVE</span>
+                            <h3>Loro Orejiamarillo</h3>
+                            <p>Una especie asociada a las palmas de cera.</p>
+                            <span class="ver-mas">DESCUBRIR ESPECIE ↗</span>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PECES -->
+            <section class="grupo-especies" id="peces">
+
+                <div class="titulo-grupo">
+                    <span>03 / PECES</span>
+                    <h2>La vida bajo el agua</h2>
+                </div>
+
+                <div class="cards">
+
+                    <button class="card" type="button"
+                        data-animal="pez-sierra">
+
+                        <img src="img/pez-sierra.jpg"
+                            alt="Pez sierra">
+
+                        <div class="card-contenido">
+                            <span class="numero">05 · PEZ</span>
+                            <h3>Pez Sierra</h3>
+                            <p>Un pez de aspecto inconfundible.</p>
+                            <span class="ver-mas">DESCUBRIR ESPECIE ↗</span>
+                        </div>
+
+                    </button>
+
+
+                    <button class="card" type="button"
+                        data-animal="bagre">
+
+                        <img src="img/bagre-rayado.jpg"
+                            alt="Bagre rayado">
+
+                        <div class="card-contenido">
+                            <span class="numero">06 · PEZ</span>
+                            <h3>Bagre Rayado</h3>
+                            <p>Habitante de los grandes ríos colombianos.</p>
+                            <span class="ver-mas">DESCUBRIR ESPECIE ↗</span>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- VENTANA DE INFORMACIÓN -->
+        <div class="modal" id="modal-animal"
+            aria-hidden="true">
+
+            <div class="modal-contenido"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-titulo">
+
+                <button class="cerrar-modal"
+                    type="button"
+                    aria-label="Cerrar información">
+                    &times;
+                </button>
+
+                <div id="modal-imagen"></div>
+
+                <div class="modal-texto">
+
+                    <span id="modal-categoria"></span>
+
+                    <h2 id="modal-titulo">
+                        Nombre del animal
+                    </h2>
+
+                    <p id="modal-cientifico"></p>
+
+                    <div id="modal-informacion">
+                        Información de la especie.
+                    </div>
+
+                    <p id="modal-estado"></p>
+
+                </div>
+
             </div>
 
         </div>
-    </section>
 
-    <!-- AVES -->
-    <section id="aves">
-        <h2>🦅 Aves</h2>
 
-        <div class="cards">
+        <!-- AMENAZAS -->
+        <section class="amenazas" id="amenazas">
 
-            <div class="card">
-                <img src="img/condor.jpg" alt="Cóndor">
-                <h3>1. Cóndor de los Andes</h3>
-                <p><strong>Estado:</strong> En Peligro</p>
-                <p>Envenenamiento y pérdida de alimento.</p>
+            <span class="subtitulo">UN PROBLEMA QUE NOS AFECTA</span>
+
+            <h2>¿Qué amenaza nuestra biodiversidad?</h2>
+
+            <p class="texto-seccion">
+                La supervivencia de muchas especies depende
+                del equilibrio de sus ecosistemas. Diferentes
+                actividades humanas pueden alterar ese equilibrio.
+            </p>
+
+            <div class="amenazas-grid">
+
+                <article class="amenaza">
+                    <span>01</span>
+                    <h3>Deforestación</h3>
+                    <p>
+                        La pérdida de bosques reduce los espacios
+                        donde viven y se alimentan los animales.
+                    </p>
+                </article>
+
+                <article class="amenaza">
+                    <span>02</span>
+                    <h3>Contaminación</h3>
+                    <p>
+                        Los residuos y sustancias contaminantes
+                        afectan los ecosistemas terrestres y acuáticos.
+                    </p>
+                </article>
+
+                <article class="amenaza">
+                    <span>03</span>
+                    <h3>Caza y tráfico ilegal</h3>
+                    <p>
+                        La captura y comercialización ilegal
+                        ponen en peligro numerosas especies.
+                    </p>
+                </article>
+
+                <article class="amenaza">
+                    <span>04</span>
+                    <h3>Cambio climático</h3>
+                    <p>
+                        Las variaciones del clima pueden modificar
+                        los hábitats y sus condiciones naturales.
+                    </p>
+                </article>
+
             </div>
 
-            <div class="card">
-                <img src="img/loro-orejiamarillo.jpg" alt="Loro Orejiamarillo">
-                <h3>2. Loro Orejiamarillo</h3>
-                <p><strong>Estado:</strong> Vulnerable</p>
-                <p>Deforestación de palmas de cera.</p>
+        </section>
+
+
+        <!-- CONSERVACIÓN -->
+        <section class="conservacion" id="conservacion">
+
+            <span class="subtitulo">EL FUTURO ESTÁ EN NUESTRAS MANOS</span>
+
+            <h2>Proteger la naturaleza es responsabilidad de todos</h2>
+
+            <p>
+                Cuidar los ecosistemas, respetar la fauna silvestre,
+                evitar el tráfico de animales y apoyar iniciativas
+                de conservación son acciones que ayudan a proteger
+                la biodiversidad.
+            </p>
+
+        </section>
+
+
+        <!-- MINIJUEGO: ESPACIO RESERVADO -->
+        <section class="juego-seccion" id="juego">
+
+            <span class="subtitulo">APRENDE JUGANDO</span>
+
+            <h2>Una misión por la vida silvestre</h2>
+
+            <p>
+                ¡Prepárate para poner a prueba tus reflejos!
+                Ayuda a nuestro rinoceronte a llegar a un lugar seguro.
+            </p>
+
+            <div id="juego-contenedor">
+
+                <div class="juego-portada">
+                    <span class="juego-icono">🦏</span>
+
+                    <h3>El camino hacia la libertad</h3>
+
+                    <p>
+                        Próximamente podrás jugar y descubrir
+                        por qué debemos proteger a los animales.
+                    </p>
+
+                    <span class="juego-proximamente">
+                        JUEGO EN CONSTRUCCIÓN
+                    </span>
+                </div>
+
             </div>
 
-        </div>
-    </section>
+        </section>
 
-    <!-- PECES -->
-    <section id="peces">
-        <h2>🐟 Peces</h2>
 
-        <div class="cards">
+        <!-- FUENTES -->
+        <section class="fuentes" id="fuentes">
 
-            <div class="card">
-                <img src="img/pez-sierra.jpg" alt="Pez Sierra">
-                <h3>1. Pez Sierra</h3>
-                <p><strong>Estado:</strong> En Peligro Crítico</p>
-                <p>Pesca excesiva y destrucción de manglares.</p>
+            <span class="subtitulo">INFORMACIÓN Y CONOCIMIENTO</span>
+
+            <h2>Fuentes de consulta</h2>
+
+            <p>
+                La información científica y los estados de
+                conservación se documentarán mediante fuentes
+                institucionales y especializadas.
+            </p>
+
+            <div class="fuentes-enlaces">
+
+                <a href="https://www.humboldt.org.co/"
+                    target="_blank" rel="noopener noreferrer">
+                    Instituto Humboldt ↗
+                </a>
+
+                <a href="https://biodiversidad.co/"
+                    target="_blank" rel="noopener noreferrer">
+                    SiB Colombia ↗
+                </a>
+
+                <a href="https://www.minambiente.gov.co/"
+                    target="_blank" rel="noopener noreferrer">
+                    Ministerio de Ambiente ↗
+                </a>
+
             </div>
 
-            <div class="card">
-                <img src="img/bagre-rayado.jpg" alt="Bagre">
-                <h3>2. Bagre Rayado</h3>
-                <p><strong>Estado:</strong> Amenazado</p>
-                <p>Contaminación y represas.</p>
-            </div>
+        </section>
 
-        </div>
-    </section>
+    </main>
 
-    <!-- LINEA DE TIEMPO -->
-    <section id="timeline">
 
-        <h2>📉 Línea de Tiempo del Decrecimiento</h2>
-
-        <div class="timeline">
-
-            <div class="evento">
-                <h3>1980</h3>
-                <p>Comienza una fuerte expansión agrícola y ganadera.</p>
-            </div>
-
-            <div class="evento">
-                <h3>1995</h3>
-                <p>Aumento de la deforestación en bosques tropicales.</p>
-            </div>
-
-            <div class="evento">
-                <h3>2005</h3>
-                <p>Crecen los reportes de tráfico ilegal de fauna.</p>
-            </div>
-
-            <div class="evento">
-                <h3>2015</h3>
-                <p>Varias especies ingresan a listas de amenaza.</p>
-            </div>
-
-            <div class="evento">
-                <h3>2025</h3>
-                <p>Persisten riesgos por cambio climático y pérdida de hábitat.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- MOTIVOS -->
-    <section class="causas">
-
-        <h2>🌎 Principales Motivos de Extinción</h2>
-
-        <ul>
-            <li>🌳 Deforestación.</li>
-            <li>🔥 Incendios forestales.</li>
-            <li>🏭 Contaminación de ríos y bosques.</li>
-            <li>🎯 Caza ilegal.</li>
-            <li>💰 Tráfico de especies.</li>
-            <li>🌡 Cambio climático.</li>
-        </ul>
-
-    </section>
-
+    <!-- PIE DE PÁGINA -->
     <footer>
+
+        <a href="#inicio" class="logo">
+            FAUNA <span>COLOMBIA</span>
+        </a>
+
         <p>
-            Proyecto educativo sobre biodiversidad colombiana.
+            Un proyecto educativo dedicado a la biodiversidad
+            y la conservación de la fauna colombiana.
         </p>
+
+        <a href="#inicio">VOLVER AL INICIO ↑</a>
+
     </footer>
+
+
+    <!-- INTERACTIVIDAD -->
+    <script src="script.js"></script>
 
 </body>
 </html>
