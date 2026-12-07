@@ -965,5 +965,80 @@ html.animaciones-activas .card.revelar {
     html.animaciones-activas .revelar {
         opacity: 1;
         transform: none;
+       
+/* GRÁFICA CIRCULAR ILUSTRADA */
+.grafica-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    padding: 35px 15px;
+    flex-wrap: wrap;
+}
+
+.grafica-circular {
+    width: 240px;
+    max-width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,.18));
+}
+
+.grafica-leyenda {
+    display: grid;
+    gap: 22px;
+    min-width: 190px;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.leyenda-color {
+    width: 17px;
+    height: 17px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.leyenda-item strong,
+.leyenda-item small {
+    display: block;
+}
+
+.leyenda-item strong {
+    color: var(--texto, #f3f0e7);
+    font-size: 15px;
+}
+
+.leyenda-item small {
+    color: var(--texto-suave, #c0c9bd);
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.grafica-nota {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    opacity: .75;
+}
+
+@media (max-width: 600px) {
+    .grafica-visual {
+        gap: 25px;
+    }
+
+    .grafica-circular {
+        width: 210px;
+    }
+
+    .grafica-leyenda {
+        width: 100%;
+        max-width: 240px;
+    }
+}
+
     }
 }
