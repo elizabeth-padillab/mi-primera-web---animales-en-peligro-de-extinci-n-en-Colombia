@@ -1,18 +1,19 @@
 
-/* =========================================
+/* ==========================================
    FAUNA COLOMBIA
-   Diseño documental y educativo
-========================================= */
+   Diseño documental, natural y elegante
+========================================== */
 
 :root {
     --fondo: #101b17;
-    --fondo-secundario: #172720;
+    --fondo-2: #172720;
+    --fondo-3: #20352a;
     --verde: #789879;
     --verde-claro: #a8c3a1;
     --arena: #e4d8bd;
     --texto: #f3f0e7;
     --texto-suave: #b8c1b7;
-    --borde: rgba(255,255,255,0.12);
+    --borde: rgba(255,255,255,.12);
 }
 
 * {
@@ -23,10 +24,11 @@
 }
 
 body {
-    font-family: Georgia, 'Times New Roman', serif;
     background: var(--fondo);
     color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
 a {
@@ -39,26 +41,25 @@ button {
 }
 
 section {
-    scroll-margin-top: 90px;
+    scroll-margin-top: 100px;
 }
 
-/* =========================================
+/* ==========================================
    NAVEGACIÓN
-========================================= */
+========================================== */
 
 .encabezado {
     position: sticky;
     top: 0;
     z-index: 100;
-    min-height: 76px;
+    min-height: 78px;
     padding: 15px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 25px;
-
-    background: rgba(16,27,23,0.94);
-    backdrop-filter: blur(12px);
+    background: rgba(16,27,23,.96);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--borde);
 }
 
@@ -76,53 +77,50 @@ section {
 
 .menu {
     display: flex;
-    gap: 28px;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
 }
 
 .menu a {
-    font-family: Arial, sans-serif;
-    font-size: 0.78rem;
     color: var(--texto-suave);
-    transition: .3s;
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    transition: color .3s;
 }
 
 .menu a:hover {
     color: var(--verde-claro);
 }
 
-
-/* =========================================
+/* ==========================================
    PORTADA
-========================================= */
+========================================== */
 
 .portada {
-    min-height: 650px;
-    height: 85vh;
+    min-height: 680px;
+    height: 86vh;
     max-height: 850px;
-
     position: relative;
     display: flex;
     align-items: center;
-
     padding: 80px 10%;
-
     background:
         linear-gradient(
             90deg,
-            rgba(7,17,12,.94) 0%,
-            rgba(7,17,12,.72) 50%,
-            rgba(7,17,12,.12) 100%
+            rgba(7,17,12,.94),
+            rgba(7,17,12,.65) 55%,
+            rgba(7,17,12,.10)
         ),
         linear-gradient(
             0deg,
-            rgba(16,27,23,.7),
-            transparent 40%
+            rgba(16,27,23,.65),
+            transparent 45%
         ),
         url("https://images.unsplash.com/photo-1623227907069-5ffe948a50a9?auto=format&fit=crop&fm=jpg&q=85&w=2400");
-
     background-size: cover;
     background-position: center;
+    animation: portadaEntrada 1.2s ease both;
 }
 
 .portada-contenido {
@@ -134,19 +132,19 @@ section {
 .etiqueta,
 .subtitulo {
     display: inline-block;
+    color: var(--verde-claro);
     font-family: Arial, sans-serif;
     font-size: .75rem;
     font-weight: bold;
     letter-spacing: 3px;
-    color: var(--verde-claro);
     margin-bottom: 20px;
 }
 
 .portada h1 {
     font-size: clamp(3rem, 7vw, 6rem);
     line-height: 1.08;
-    margin-bottom: 25px;
     font-weight: normal;
+    margin-bottom: 25px;
 }
 
 .portada h1 span {
@@ -157,9 +155,9 @@ section {
 
 .portada p {
     max-width: 580px;
+    color: #d0d5cd;
     font-family: Arial, sans-serif;
     font-size: 1.05rem;
-    color: #d0d5cd;
     margin-bottom: 35px;
 }
 
@@ -168,12 +166,10 @@ section {
     padding: 15px 28px;
     background: var(--verde-claro);
     color: #142018;
-
     font-family: Arial, sans-serif;
     font-size: .8rem;
     font-weight: bold;
     letter-spacing: 1px;
-
     transition: .3s;
 }
 
@@ -186,17 +182,15 @@ section {
     position: absolute;
     bottom: 25px;
     right: 7%;
-
+    color: #c7d0c5;
     font-family: Arial, sans-serif;
     font-size: .7rem;
     letter-spacing: 2px;
-    color: #c7d0c5;
 }
 
-
-/* =========================================
+/* ==========================================
    INTRODUCCIÓN
-========================================= */
+========================================== */
 
 .introduccion {
     max-width: 950px;
@@ -210,7 +204,8 @@ section {
 .conservacion h2,
 .amenazas h2,
 .fuentes h2,
-.juego-seccion h2 {
+.juego-seccion h2,
+.estadisticas h2 {
     font-size: clamp(2rem, 4vw, 3.3rem);
     font-weight: normal;
     line-height: 1.2;
@@ -220,25 +215,139 @@ section {
 .introduccion p {
     max-width: 750px;
     margin: auto;
-    font-family: Arial, sans-serif;
     color: var(--texto-suave);
+    font-family: Arial, sans-serif;
     font-size: 1rem;
 }
 
+/* ==========================================
+   ESTADÍSTICAS Y GRÁFICA
+========================================== */
 
-/* =========================================
+.estadisticas {
+    padding: 100px 8%;
+    background: #0d1813;
+}
+
+.estadisticas-encabezado {
+    max-width: 780px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.estadisticas-encabezado p {
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+}
+
+.grafica-contenedor {
+    max-width: 850px;
+    margin: auto;
+    padding: 38px;
+    background: var(--fondo-2);
+    border: 1px solid var(--borde);
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.grafica-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.grafica-titulo h3 {
+    font-size: 1.45rem;
+    font-weight: normal;
+}
+
+.grafica-titulo span,
+.barra-etiqueta,
+.barra-porcentaje {
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+}
+
+.grafica-barras {
+    display: grid;
+    gap: 28px;
+}
+
+.barra-fila {
+    display: grid;
+    grid-template-columns: 130px minmax(80px, 1fr) 70px;
+    align-items: center;
+    gap: 18px;
+}
+
+.barra-etiqueta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.barra-etiqueta strong {
+    color: var(--texto);
+    font-size: .75rem;
+}
+
+.barra-fondo {
+    height: 15px;
+    background: rgba(255,255,255,.08);
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.barra-valor {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #526f55, #a8c3a1);
+    transition: width 1.4s ease;
+}
+
+.barra-fila:nth-child(2) .barra-valor {
+    background: linear-gradient(90deg, #8b9670, #d0c69d);
+}
+
+.barra-fila:nth-child(3) .barra-valor {
+    background: linear-gradient(90deg, #477b79, #9bc7b5);
+}
+
+.grafica-contenedor.animada .barra-valor {
+    width: var(--ancho);
+}
+
+.barra-porcentaje {
+    text-align: right;
+    color: var(--arena);
+}
+
+.grafica-nota {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde);
+    color: #9eaa9f;
+    font: .78rem/1.6 Arial, sans-serif;
+}
+
+/* ==========================================
    ESPECIES
-========================================= */
+========================================== */
 
 .seccion-especies {
-    background: var(--fondo-secundario);
-    padding: 100px 8%;
+    background: var(--fondo-2);
+    padding: 110px 8%;
 }
 
 .titulo-seccion {
-    text-align: center;
     max-width: 800px;
     margin: 0 auto 90px;
+    text-align: center;
 }
 
 .titulo-seccion p {
@@ -250,16 +359,20 @@ section {
     margin-bottom: 100px;
 }
 
+.grupo-especies:last-child {
+    margin-bottom: 0;
+}
+
 .titulo-grupo {
     margin-bottom: 35px;
-    border-left: 3px solid var(--verde);
     padding-left: 20px;
+    border-left: 3px solid var(--verde);
 }
 
 .titulo-grupo span {
+    color: var(--verde-claro);
     font-family: Arial, sans-serif;
     font-size: .75rem;
-    color: var(--verde-claro);
     letter-spacing: 3px;
 }
 
@@ -281,19 +394,17 @@ section {
     padding: 0;
     text-align: left;
     cursor: pointer;
-
     background: #202f27;
     color: var(--texto);
-
     border: 1px solid var(--borde);
     overflow: hidden;
-
-    transition: transform .35s, border-color .35s;
+    transition: transform .4s, border-color .4s, box-shadow .4s;
 }
 
 .card:hover {
     transform: translateY(-8px);
     border-color: var(--verde-claro);
+    box-shadow: 0 18px 40px rgba(0,0,0,.25);
 }
 
 .card:focus-visible {
@@ -306,11 +417,11 @@ section {
     height: 330px;
     display: block;
     object-fit: cover;
-    transition: transform .6s;
+    transition: transform .7s;
 }
 
 .card:hover img {
-    transform: scale(1.04);
+    transform: scale(1.055);
 }
 
 .card-contenido {
@@ -345,20 +456,17 @@ section {
     letter-spacing: 2px;
 }
 
-
-/* =========================================
-   VENTANA DE INFORMACIÓN
-========================================= */
+/* ==========================================
+   VENTANA DE INFORMACIÓN DE ANIMALES
+========================================== */
 
 .modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 500;
-
     background: rgba(0,0,0,.85);
     padding: 25px;
-
     align-items: center;
     justify-content: center;
     overflow-y: auto;
@@ -374,10 +482,8 @@ section {
     max-width: 900px;
     max-height: 90vh;
     overflow-y: auto;
-
     display: grid;
     grid-template-columns: 1fr 1fr;
-
     background: #1b2b22;
     border: 1px solid var(--borde);
     animation: aparecer .3s ease;
@@ -439,14 +545,11 @@ section {
     top: 12px;
     right: 15px;
     z-index: 5;
-
     width: 40px;
     height: 40px;
-
     border: none;
     background: rgba(0,0,0,.65);
     color: white;
-
     font-size: 2rem;
     cursor: pointer;
 }
@@ -455,10 +558,9 @@ section {
     background: #526b53;
 }
 
-
-/* =========================================
+/* ==========================================
    AMENAZAS
-========================================= */
+========================================== */
 
 .amenazas {
     padding: 110px 8%;
@@ -468,7 +570,6 @@ section {
 .texto-seccion {
     max-width: 750px;
     margin: 0 auto 60px;
-
     font-family: Arial, sans-serif;
     color: var(--texto-suave);
 }
@@ -482,7 +583,7 @@ section {
 
 .amenaza {
     padding: 30px 25px;
-    background: var(--fondo-secundario);
+    background: var(--fondo-2);
     border-top: 2px solid var(--verde);
     transition: .3s;
 }
@@ -510,19 +611,16 @@ section {
     font-size: .85rem;
 }
 
-
-/* =========================================
+/* ==========================================
    CONSERVACIÓN
-========================================= */
+========================================== */
 
 .conservacion {
     padding: 110px 10%;
     text-align: center;
-
     background:
         linear-gradient(rgba(12,30,20,.88), rgba(12,30,20,.94)),
         url("https://images.unsplash.com/photo-1688477555702-72660b4c12b2?auto=format&fit=crop&fm=jpg&q=85&w=2400");
-
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
@@ -540,15 +638,14 @@ section {
     font-family: Arial, sans-serif;
 }
 
-
-/* =========================================
+/* ==========================================
    MINIJUEGO
-========================================= */
+========================================== */
 
 .juego-seccion {
     padding: 110px 8%;
     text-align: center;
-    background: var(--fondo-secundario);
+    background: var(--fondo-2);
 }
 
 .juego-seccion > p {
@@ -562,7 +659,6 @@ section {
     max-width: 950px;
     min-height: 350px;
     margin: auto;
-
     border: 1px solid var(--borde);
     background: #20352a;
 }
@@ -594,16 +690,14 @@ section {
     padding: 10px 18px;
     border: 1px solid var(--verde);
     color: var(--verde-claro);
-
     font-family: Arial, sans-serif;
     font-size: .75rem;
     letter-spacing: 2px;
 }
 
-
-/* =========================================
+/* ==========================================
    FUENTES
-========================================= */
+========================================== */
 
 .fuentes {
     padding: 100px 8%;
@@ -639,10 +733,9 @@ section {
     color: #102017;
 }
 
-
-/* =========================================
+/* ==========================================
    PIE DE PÁGINA
-========================================= */
+========================================== */
 
 footer {
     padding: 45px 20px;
@@ -667,30 +760,46 @@ footer > a:last-child {
     letter-spacing: 2px;
 }
 
-
-/* =========================================
+/* ==========================================
    ANIMACIONES
-========================================= */
+========================================== */
 
 @keyframes aparecer {
     from {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+@keyframes portadaEntrada {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
 
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
+html.animaciones-activas .revelar {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+html.animaciones-activas .revelar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html.animaciones-activas .card.revelar {
+    transition-delay: var(--retraso, 0ms);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
 
 @media (max-width: 900px) {
-
     .encabezado {
         flex-direction: column;
         padding: 18px;
@@ -709,16 +818,13 @@ footer > a:last-child {
     .amenazas-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
-
-/* =========================================
-   RESPONSIVE - CELULARES
-========================================= */
+/* ==========================================
+   CELULARES
+========================================== */
 
 @media (max-width: 600px) {
-
     .encabezado {
         position: relative;
     }
@@ -735,7 +841,6 @@ footer > a:last-child {
         min-height: 600px;
         height: 75vh;
         padding: 40px 7%;
-
         background-position: 60% center;
     }
 
@@ -755,6 +860,7 @@ footer > a:last-child {
 
     .introduccion,
     .seccion-especies,
+    .estadisticas,
     .amenazas,
     .conservacion,
     .juego-seccion,
@@ -812,15 +918,42 @@ footer > a:last-child {
         flex-direction: column;
     }
 
+    .grafica-contenedor {
+        padding: 25px 18px;
+    }
+
+    .grafica-titulo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .barra-fila {
+        grid-template-columns: 1fr 58px;
+        gap: 9px 12px;
+    }
+
+    .barra-etiqueta {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .barra-porcentaje {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .barra-fondo {
+        grid-column: 1;
+        grid-row: 2;
+    }
 }
 
-
-/* =========================================
+/* ==========================================
    ACCESIBILIDAD
-========================================= */
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -829,4 +962,8 @@ footer > a:last-child {
         transition-duration: .01ms !important;
     }
 
+    html.animaciones-activas .revelar {
+        opacity: 1;
+        transform: none;
+    }
 }
