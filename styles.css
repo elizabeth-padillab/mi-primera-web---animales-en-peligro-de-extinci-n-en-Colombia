@@ -1039,6 +1039,157 @@ html.animaciones-activas .card.revelar {
         max-width: 240px;
     }
 }
+       
+/* COMPARACIÓN HISTÓRICA DE ESPECIES AMENAZADAS */
+
+.comparacion-grafica {
+    display: grid;
+    gap: 30px;
+    padding: 25px 0;
+}
+
+.comparacion-fila {
+    display: grid;
+    gap: 13px;
+}
+
+.comparacion-nombre {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--texto, #f3f0e7);
+}
+
+.nivel-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.nivel-dot.critico {
+    background: #d96b62;
+}
+
+.nivel-dot.peligro {
+    background: #d99b59;
+}
+
+.nivel-dot.vulnerable {
+    background: #d6c176;
+}
+
+.comparacion-barras {
+    display: grid;
+    gap: 10px;
+}
+
+.barra-linea {
+    display: grid;
+    grid-template-columns: 42px minmax(40px, 1fr) 42px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--texto-suave, #c0c9bd);
+}
+
+.barra-linea strong {
+    text-align: right;
+    color: var(--texto, #f3f0e7);
+    font-size: 13px;
+}
+
+.barra-fondo {
+    height: 13px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,.08);
+}
+
+.barra-2017,
+.barra-2024 {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.barra-2017 {
+    background: #82988a;
+}
+
+.barra-2024 {
+    background: #d18a62;
+}
+
+.grafica-leyenda {
+    display: flex;
+    gap: 22px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--texto-suave, #c0c9bd);
+}
+
+.grafica-leyenda span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grafica-leyenda i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+}
+
+.color-2017 {
+    background: #82988a;
+}
+
+.color-2024 {
+    background: #d18a62;
+}
+
+.grafica-total {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.grafica-total div {
+    display: grid;
+    gap: 7px;
+}
+
+.grafica-total span {
+    color: var(--texto-suave, #c0c9bd);
+    font-size: 12px;
+}
+
+.grafica-total strong {
+    color: var(--texto, #f3f0e7);
+    font-size: 23px;
+}
+
+.grafica-total .incremento strong {
+    color: #e49a70;
+}
+
+@media (max-width: 600px) {
+    .grafica-total {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grafica-total .incremento {
+        grid-column: 1 / -1;
+    }
+
+    .barra-linea {
+        grid-template-columns: 38px minmax(30px, 1fr) 38px;
+        gap: 7px;
+    }
+}
+
 
     }
 }
