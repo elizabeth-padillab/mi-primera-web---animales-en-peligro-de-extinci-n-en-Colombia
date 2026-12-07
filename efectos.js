@@ -1,20 +1,26 @@
 
-/* =========================================
-   FAUNA COLOMBIA - EFECTOS VISUALES
-   Este archivo no modifica el minijuego.
-========================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
-    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducirMovimiento = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    // Animaciones al entrar en pantalla
+    // ELEMENTOS QUE APARECEN AL DESPLAZARSE
     const elementos = document.querySelectorAll(
-        ".introduccion, .estadisticas, .titulo-seccion, .grupo-especies, .amenazas, .conservacion, .juego-seccion, .fuentes"
+        ".introduccion, .estadisticas, .titulo-seccion, .grupo-especies, .amenazas, .conservacion, .juego-seccion, .fuentes, .card, .amenaza"
     );
 
-    if (!reducirMovimiento && "IntersectionObserver" in window) {
-        document.documentElement.classList.add("animaciones-activas");
+    elementos.forEach((elemento, indice) => {
+        elemento.classList.add("revelar");
 
+        if (elemento.classList.contains("card")) {
+            elemento.style.setProperty(
+                "--retraso",
+                `${(indice % 4) * 120}ms`
+            );
+        }
+    });
+
+    if (!reducirMovimiento && "IntersectionObserver" in window) {
         const observador = new IntersectionObserver((entradas, observer) => {
             entradas.forEach((entrada) => {
                 if (entrada.isIntersecting) {
@@ -24,18 +30,28 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }, { threshold: 0.12 });
 
-        elementos.forEach((elemento) => observador.observe(elemento));
+        elementos.forEach((elemento) => {
+            observador.observe(elemento);
+        });
+    } else {
+        elementos.forEach((elemento) => {
+            elemento.classList.add("visible");
+        });
     }
 
-    // Las barras se animan cuando la gráfica aparece en pantalla
+    // ANIMACIÓN DE LA GRÁFICA
     const grafica = document.querySelector(".grafica-contenedor");
 
     if (grafica) {
-        const barras = grafica.querySelectorAll(".barra-valor");
-
-        barras.forEach((barra) => {
+        grafica.querySelectorAll(".barra-valor").forEach((barra) => {
             const valor = Number(barra.dataset.valor);
-            barra.style.setProperty("--ancho", `${valor}%`);
+
+            if (Number.isFinite(valor)) {
+                barra.style.setProperty(
+                    "--ancho",
+                    `${Math.max(0, Math.min(100, valor))}%`
+                );
+            }
         });
 
         if (!reducirMovimiento && "IntersectionObserver" in window) {
@@ -46,18 +62,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         observer.unobserve(grafica);
                     }
                 });
-            }, { threshold: 0.35 });
+            }, { threshold: 0.2 });
 
             observadorGrafica.observe(grafica);
         } else {
             grafica.classList.add("animada");
         }
     }
-
-    // Entrada escalonada de las tarjetas
-    document.querySelectorAll(".cards").forEach((grupo) => {
-        grupo.querySelectorAll(".card").forEach((tarjeta, indice) => {
-            tarjeta.style.setProperty("--retraso", `${indice * 120}ms`);
-        });
-    });
 });
