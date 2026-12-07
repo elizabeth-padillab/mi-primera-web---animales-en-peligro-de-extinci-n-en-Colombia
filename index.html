@@ -4,14 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Descubre las especies amenazadas de Colombia, sus hábitats y cómo proteger nuestra biodiversidad.">
+    <meta name="description" content="Descubre la fauna amenazada de Colombia, sus hábitats, las amenazas que enfrenta y cómo proteger nuestra biodiversidad.">
     <title>Fauna Colombia | Biodiversidad en peligro</title>
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* GRÁFICA HISTÓRICA */
+        .historia-grafica {
+            background: #172720;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 18px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .historia-grafica h3 {
+            color: #f3f0e7;
+            margin: 0 0 8px;
+        }
+
+        .historia-grafica .descripcion-grafica {
+            color: #c0c9bd;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .grafica-historica {
+            display: grid;
+            gap: 23px;
+        }
+
+        .dato-historico {
+            display: grid;
+            grid-template-columns: 48px 1fr 55px;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dato-historico .anio {
+            color: #e4d8bd;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .pista-grafica {
+            height: 23px;
+            background: rgba(255,255,255,.08);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .barra-historica {
+            height: 100%;
+            width: var(--valor);
+            border-radius: 5px;
+            background: linear-gradient(90deg, #789879, #d6b879);
+            transform-origin: left;
+            animation: crecer-barra 1.2s ease-out both;
+        }
+
+        .dato-historico strong {
+            color: #f3f0e7;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        @keyframes crecer-barra {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        .grafica-resumen {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .grafica-indicador {
+            background: rgba(255,255,255,.045);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .grafica-indicador span {
+            display: block;
+            color: #c0c9bd;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .grafica-indicador strong {
+            display: block;
+            color: #e4d8bd;
+            font-size: 25px;
+        }
+
+        .grafica-aclaracion {
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 18px;
+            margin-top: 25px;
+            color: #c0c9bd;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .grafica-fuente {
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        .grafica-fuente a {
+            color: #a8c3a1;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .historia-grafica {
+                padding: 20px 15px;
+            }
+
+            .dato-historico {
+                grid-template-columns: 38px 1fr 42px;
+                gap: 8px;
+            }
+
+            .pista-grafica {
+                height: 18px;
+            }
+
+            .grafica-resumen {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <header class="encabezado" id="inicio">
         <a href="#inicio" class="logo">FAUNA <span>COLOMBIA</span></a>
+
         <nav class="menu">
             <a href="#mamiferos">Mamíferos</a>
             <a href="#aves">Aves</a>
@@ -23,72 +156,134 @@
     </header>
 
     <main>
+        <!-- PORTADA -->
         <section class="portada">
             <div class="portada-contenido">
                 <span class="etiqueta">DOCUMENTAL • BIODIVERSIDAD COLOMBIANA</span>
+
                 <h1>Una riqueza natural <span>que debemos proteger.</span></h1>
-                <p>Colombia alberga una extraordinaria diversidad de vida. Sin embargo, muchas especies enfrentan amenazas que ponen en riesgo su supervivencia.</p>
-                <a href="#especies" class="boton-principal">EXPLORAR ESPECIES ↓</a>
+
+                <p>
+                    Colombia alberga una extraordinaria diversidad de vida.
+                    Sin embargo, muchas especies enfrentan amenazas que
+                    ponen en riesgo su supervivencia.
+                </p>
+
+                <a href="#especies" class="boton-principal">
+                    EXPLORAR ESPECIES ↓
+                </a>
             </div>
-            <div class="portada-indicador">COLOMBIA · NATURALEZA · CONSERVACIÓN</div>
+
+            <div class="portada-indicador">
+                COLOMBIA · NATURALEZA · CONSERVACIÓN
+            </div>
         </section>
 
+        <!-- INTRODUCCIÓN -->
         <section class="introduccion revelar">
             <span class="subtitulo">NUESTRO PATRIMONIO NATURAL</span>
             <h2>Un país lleno de vida</h2>
-            <p>Desde las montañas de los Andes hasta las selvas amazónicas y los océanos, Colombia es hogar de miles de especies. Conocerlas es el primer paso para comprender por qué debemos protegerlas.</p>
+
+            <p>
+                Desde las montañas de los Andes hasta las selvas amazónicas
+                y los océanos, Colombia es hogar de miles de especies.
+                Conocerlas es el primer paso para comprender por qué
+                debemos protegerlas.
+            </p>
         </section>
 
-        <!-- GRÁFICA DE ESPECIES -->
+        <!-- ESTADÍSTICAS HISTÓRICAS -->
         <section class="estadisticas revelar" id="estadisticas">
             <div class="estadisticas-encabezado">
-                <span class="subtitulo">UNA MIRADA A NUESTRA SELECCIÓN</span>
-                <h2>La fauna que exploramos</h2>
-                <p>Estas son las seis especies incluidas en este recorrido educativo, organizadas por grupo animal.</p>
+                <span class="subtitulo">UNA ALERTA PARA LA BIODIVERSIDAD</span>
+
+                <h2>La fauna bajo amenaza</h2>
+
+                <p>
+                    Los listados nacionales han incorporado cada vez más
+                    especies animales en sus evaluaciones de amenaza.
+                    Estas cifras muestran cómo ha cambiado el registro
+                    a través de los años.
+                </p>
             </div>
 
-            <div class="grafica-contenedor">
-                <div class="grafica-titulo">
-                    <h3>Especies por grupo</h3>
-                    <span>6 especies en total</span>
+            <div class="historia-grafica">
+                <h3>Especies animales en los listados de amenaza</h3>
+
+                <p class="descripcion-grafica">
+                    Número de especies de animales evaluadas e incluidas
+                    en los listados nacionales, según los años publicados.
+                </p>
+
+                <div class="grafica-historica"
+                     role="img"
+                     aria-label="En 2010 se registraron 352 especies animales, en 2014 fueron 404, en 2017 fueron 483 y en 2024 fueron 760.">
+
+                    <div class="dato-historico">
+                        <span class="anio">2010</span>
+                        <div class="pista-grafica">
+                            <div class="barra-historica" style="--valor:46.3%"></div>
+                        </div>
+                        <strong>352</strong>
+                    </div>
+
+                    <div class="dato-historico">
+                        <span class="anio">2014</span>
+                        <div class="pista-grafica">
+                            <div class="barra-historica" style="--valor:53.2%"></div>
+                        </div>
+                        <strong>404</strong>
+                    </div>
+
+                    <div class="dato-historico">
+                        <span class="anio">2017</span>
+                        <div class="pista-grafica">
+                            <div class="barra-historica" style="--valor:63.6%"></div>
+                        </div>
+                        <strong>483</strong>
+                    </div>
+
+                    <div class="dato-historico">
+                        <span class="anio">2024</span>
+                        <div class="pista-grafica">
+                            <div class="barra-historica" style="--valor:100%"></div>
+                        </div>
+                        <strong>760</strong>
+                    </div>
                 </div>
 
-                <div class="grafica-barras" role="img" aria-label="Gráfica de seis especies seleccionadas: dos mamíferos, dos aves y dos peces. Cada grupo representa un tercio de la selección.">
-                    <div class="barra-fila">
-                        <div class="barra-etiqueta">
-                            <span>Mamíferos</span>
-                            <strong>2 especies</strong>
-                        </div>
-                        <div class="barra-fondo">
-                            <div class="barra-valor" data-valor="33.33"></div>
-                        </div>
-                        <span class="barra-porcentaje">33,3 %</span>
+                <div class="grafica-resumen">
+                    <div class="grafica-indicador">
+                        <span>Registro de 2010</span>
+                        <strong>352</strong>
                     </div>
 
-                    <div class="barra-fila">
-                        <div class="barra-etiqueta">
-                            <span>Aves</span>
-                            <strong>2 especies</strong>
-                        </div>
-                        <div class="barra-fondo">
-                            <div class="barra-valor" data-valor="33.33"></div>
-                        </div>
-                        <span class="barra-porcentaje">33,3 %</span>
-                    </div>
-
-                    <div class="barra-fila">
-                        <div class="barra-etiqueta">
-                            <span>Peces</span>
-                            <strong>2 especies</strong>
-                        </div>
-                        <div class="barra-fondo">
-                            <div class="barra-valor" data-valor="33.33"></div>
-                        </div>
-                        <span class="barra-porcentaje">33,3 %</span>
+                    <div class="grafica-indicador">
+                        <span>Registro de 2024</span>
+                        <strong>760</strong>
                     </div>
                 </div>
 
-                <p class="grafica-nota">Nota: esta gráfica describe únicamente la selección de especies presentada en esta página. No representa la cantidad total de especies de Colombia ni su estado de conservación.</p>
+                <p class="grafica-aclaracion">
+                    <strong>¿Qué significa?</strong>
+                    El aumento refleja la ampliación y actualización
+                    de los listados y las evaluaciones de especies.
+                    No significa que hayan desaparecido 408 animales
+                    ni mide directamente la disminución de sus poblaciones.
+                </p>
+
+                <p class="grafica-fuente">
+                    Fuente:
+                    <a href="https://www.minambiente.gov.co/"
+                       target="_blank" rel="noopener noreferrer">
+                        Ministerio de Ambiente
+                    </a>
+                    y
+                    <a href="https://biodiversidad.co/post/2024/lista-especies-amenazadas-colombia/"
+                       target="_blank" rel="noopener noreferrer">
+                        SiB Colombia
+                    </a>.
+                </p>
             </div>
         </section>
 
@@ -97,9 +292,14 @@
             <div class="titulo-seccion revelar">
                 <span class="subtitulo">DESCUBRE LA FAUNA</span>
                 <h2>Especies que necesitan nuestra atención</h2>
-                <p>Selecciona una fotografía para descubrir más información sobre cada animal.</p>
+
+                <p>
+                    Selecciona una fotografía para descubrir más
+                    información sobre cada animal.
+                </p>
             </div>
 
+            <!-- MAMÍFEROS -->
             <section class="grupo-especies revelar" id="mamiferos">
                 <div class="titulo-grupo">
                     <span>01 / MAMÍFEROS</span>
@@ -109,6 +309,7 @@
                 <div class="cards">
                     <button class="card" type="button" data-animal="mono-arana">
                         <img src="img/mono-arana.jpg" alt="Mono araña café">
+
                         <div class="card-contenido">
                             <span class="numero">01 · MAMÍFERO</span>
                             <h3>Mono Araña Café</h3>
@@ -119,6 +320,7 @@
 
                     <button class="card" type="button" data-animal="oso-andino">
                         <img src="img/oso-andino.jpg" alt="Oso andino">
+
                         <div class="card-contenido">
                             <span class="numero">02 · MAMÍFERO</span>
                             <h3>Oso Andino</h3>
@@ -129,6 +331,7 @@
                 </div>
             </section>
 
+            <!-- AVES -->
             <section class="grupo-especies revelar" id="aves">
                 <div class="titulo-grupo">
                     <span>02 / AVES</span>
@@ -138,6 +341,7 @@
                 <div class="cards">
                     <button class="card" type="button" data-animal="condor">
                         <img src="img/condor.jpg" alt="Cóndor de los Andes">
+
                         <div class="card-contenido">
                             <span class="numero">03 · AVE</span>
                             <h3>Cóndor de los Andes</h3>
@@ -148,6 +352,7 @@
 
                     <button class="card" type="button" data-animal="loro">
                         <img src="img/loro-orejiamarillo.jpg" alt="Loro orejiamarillo">
+
                         <div class="card-contenido">
                             <span class="numero">04 · AVE</span>
                             <h3>Loro Orejiamarillo</h3>
@@ -158,6 +363,7 @@
                 </div>
             </section>
 
+            <!-- PECES -->
             <section class="grupo-especies revelar" id="peces">
                 <div class="titulo-grupo">
                     <span>03 / PECES</span>
@@ -167,6 +373,7 @@
                 <div class="cards">
                     <button class="card" type="button" data-animal="pez-sierra">
                         <img src="img/pez-sierra.jpg" alt="Pez sierra">
+
                         <div class="card-contenido">
                             <span class="numero">05 · PEZ</span>
                             <h3>Pez Sierra</h3>
@@ -177,6 +384,7 @@
 
                     <button class="card" type="button" data-animal="bagre">
                         <img src="img/bagre-rayado.jpg" alt="Bagre rayado">
+
                         <div class="card-contenido">
                             <span class="numero">06 · PEZ</span>
                             <h3>Bagre Rayado</h3>
@@ -190,8 +398,12 @@
 
         <!-- VENTANA DE INFORMACIÓN -->
         <div class="modal" id="modal-animal" aria-hidden="true">
-            <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
-                <button class="cerrar-modal" type="button" aria-label="Cerrar información">&times;</button>
+            <div class="modal-contenido" role="dialog" aria-modal="true"
+                 aria-labelledby="modal-titulo">
+
+                <button class="cerrar-modal" type="button"
+                        aria-label="Cerrar información">&times;</button>
+
                 <div id="modal-imagen"></div>
 
                 <div class="modal-texto">
@@ -207,33 +419,50 @@
         <!-- AMENAZAS -->
         <section class="amenazas revelar" id="amenazas">
             <span class="subtitulo">UN PROBLEMA QUE NOS AFECTA</span>
+
             <h2>¿Qué amenaza nuestra biodiversidad?</h2>
 
-            <p class="texto-seccion">La supervivencia de muchas especies depende del equilibrio de sus ecosistemas. Diferentes actividades humanas pueden alterar ese equilibrio.</p>
+            <p class="texto-seccion">
+                La supervivencia de muchas especies depende del equilibrio
+                de sus ecosistemas. Diferentes actividades humanas pueden
+                alterar ese equilibrio.
+            </p>
 
             <div class="amenazas-grid">
                 <article class="amenaza">
                     <span>01</span>
                     <h3>Deforestación</h3>
-                    <p>La pérdida de bosques reduce los espacios donde viven y se alimentan los animales.</p>
+                    <p>
+                        La pérdida de bosques reduce los espacios donde
+                        viven y se alimentan los animales.
+                    </p>
                 </article>
 
                 <article class="amenaza">
                     <span>02</span>
                     <h3>Contaminación</h3>
-                    <p>Los residuos y sustancias contaminantes afectan los ecosistemas terrestres y acuáticos.</p>
+                    <p>
+                        Los residuos y sustancias contaminantes afectan
+                        los ecosistemas terrestres y acuáticos.
+                    </p>
                 </article>
 
                 <article class="amenaza">
                     <span>03</span>
                     <h3>Caza y tráfico ilegal</h3>
-                    <p>La captura y comercialización ilegal ponen en peligro numerosas especies.</p>
+                    <p>
+                        La captura y comercialización ilegal ponen
+                        en peligro numerosas especies.
+                    </p>
                 </article>
 
                 <article class="amenaza">
                     <span>04</span>
                     <h3>Cambio climático</h3>
-                    <p>Las variaciones del clima pueden modificar los hábitats y sus condiciones naturales.</p>
+                    <p>
+                        Las variaciones del clima pueden modificar
+                        los hábitats y sus condiciones naturales.
+                    </p>
                 </article>
             </div>
         </section>
@@ -241,22 +470,41 @@
         <!-- CONSERVACIÓN -->
         <section class="conservacion revelar" id="conservacion">
             <span class="subtitulo">EL FUTURO ESTÁ EN NUESTRAS MANOS</span>
+
             <h2>Proteger la naturaleza es responsabilidad de todos</h2>
-            <p>Cuidar los ecosistemas, respetar la fauna silvestre, evitar el tráfico de animales y apoyar iniciativas de conservación son acciones que ayudan a proteger la biodiversidad.</p>
+
+            <p>
+                Cuidar los ecosistemas, respetar la fauna silvestre,
+                evitar el tráfico de animales y apoyar iniciativas
+                de conservación son acciones que ayudan a proteger
+                la biodiversidad.
+            </p>
         </section>
 
         <!-- MINIJUEGO -->
         <section class="juego-seccion revelar" id="juego">
             <span class="subtitulo">APRENDE JUGANDO</span>
+
             <h2>Una misión por la vida silvestre</h2>
-            <p>¡Prepárate para poner a prueba tus reflejos! Ayuda a nuestro rinoceronte a llegar a un lugar seguro.</p>
+
+            <p>
+                ¡Prepárate para poner a prueba tus reflejos!
+                Ayuda a nuestro rinoceronte a llegar a un lugar seguro.
+            </p>
 
             <div id="juego-contenedor">
                 <div class="juego-portada">
                     <span class="juego-icono">🦏</span>
                     <h3>El camino hacia la libertad</h3>
-                    <p>Próximamente podrás jugar y descubrir por qué debemos proteger a los animales.</p>
-                    <span class="juego-proximamente">JUEGO EN CONSTRUCCIÓN</span>
+
+                    <p>
+                        Próximamente podrás jugar y descubrir por qué
+                        debemos proteger a los animales.
+                    </p>
+
+                    <span class="juego-proximamente">
+                        JUEGO EN CONSTRUCCIÓN
+                    </span>
                 </div>
             </div>
         </section>
@@ -264,20 +512,48 @@
         <!-- FUENTES -->
         <section class="fuentes revelar" id="fuentes">
             <span class="subtitulo">INFORMACIÓN Y CONOCIMIENTO</span>
+
             <h2>Fuentes de consulta</h2>
-            <p>La información científica y los estados de conservación se documentarán mediante fuentes institucionales y especializadas.</p>
+
+            <p>
+                La información científica y los estados de conservación
+                se documentan mediante fuentes institucionales
+                y especializadas.
+            </p>
 
             <div class="fuentes-enlaces">
-                <a href="https://www.humboldt.org.co/" target="_blank" rel="noopener noreferrer">Instituto Humboldt ↗</a>
-                <a href="https://biodiversidad.co/" target="_blank" rel="noopener noreferrer">SiB Colombia ↗</a>
-                <a href="https://www.minambiente.gov.co/" target="_blank" rel="noopener noreferrer">Ministerio de Ambiente ↗</a>
+                <a href="https://www.humboldt.org.co/"
+                   target="_blank" rel="noopener noreferrer">
+                    Instituto Humboldt ↗
+                </a>
+
+                <a href="https://biodiversidad.co/"
+                   target="_blank" rel="noopener noreferrer">
+                    SiB Colombia ↗
+                </a>
+
+                <a href="https://www.minambiente.gov.co/"
+                   target="_blank" rel="noopener noreferrer">
+                    Ministerio de Ambiente ↗
+                </a>
+
+                <a href="https://www.ideam.gov.co/"
+                   target="_blank" rel="noopener noreferrer">
+                    IDEAM ↗
+                </a>
             </div>
         </section>
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer>
         <a href="#inicio" class="logo">FAUNA <span>COLOMBIA</span></a>
-        <p>Un proyecto educativo dedicado a la biodiversidad y la conservación de la fauna colombiana.</p>
+
+        <p>
+            Un proyecto educativo dedicado a la biodiversidad
+            y la conservación de la fauna colombiana.
+        </p>
+
         <a href="#inicio">VOLVER AL INICIO ↑</a>
     </footer>
 
